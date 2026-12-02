@@ -104,6 +104,7 @@ def page(title, desc, path, body, ld=None, depth=1):
       <a href="https://flarewell.org" rel="noopener">Flarewell</a>
       <a href="https://freeholdqr.com" rel="noopener">Freehold QR</a>
       <a href="https://pennypassport.org" rel="noopener">Penny Passport</a>
+      <a href="https://paidandproper.org" rel="noopener">Paid &amp; Proper</a>
       <a href="{up}support.html">BOTG Games Support</a>
       <a href="{up}privacy.html">BOTG Games Privacy Policy</a>
     </nav>
@@ -303,7 +304,7 @@ ABOUT = """<article class="post">
     <ul>
       <li><a href="https://flarewell.org" rel="noopener">Flarewell</a>, our flare and symptom tracker</li>
       <li><a href="../../#games">BOTG Games</a>, our mobile games</li>
-      <li><a href="../../#tools">Free Tools</a>, including Freehold QR and Penny Passport</li>
+      <li><a href="../../#tools">Free Tools</a>, including Freehold QR, Penny Passport and Paid &amp; Proper</li>
       <li><a href="../">The story of Barcoe On The Go</a></li>
       <li><a href="../../blog/">The blog</a></li>
     </ul>
@@ -323,7 +324,7 @@ COMPANY = """<article class="post">
 
   <h2>About us</h2>
   <p>Barcoe On The Go LLC is a small, family-owned, woman-owned and LGBTQ+-owned software company in Wilmington, North Carolina. We design, build and publish mobile apps for iOS and Android, and free tools for the web.</p>
-  <p>Our work spans three areas: <a href="https://flarewell.org" rel="noopener">Flarewell</a>, our health-tracking app; Barcoe On The Go Games (<a href="../#games">BOTG Games</a>), our division for casual mobile games; and our <a href="../#tools">Free Tools</a>, including Freehold QR and Penny Passport.</p>
+  <p>Our work spans three areas: <a href="https://flarewell.org" rel="noopener">Flarewell</a>, our health-tracking app; Barcoe On The Go Games (<a href="../#games">BOTG Games</a>), our division for casual mobile games; and our <a href="../#tools">Free Tools</a>, including Freehold QR, Penny Passport and Paid &amp; Proper.</p>
 
   <h2>The name</h2>
   <p><strong>Barcoe</strong> represents my family name. <strong>On The Go</strong> represents me and my constant desire to keep learning, helping others and building things. I'm always on the go.</p>

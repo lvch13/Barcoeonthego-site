@@ -13,7 +13,7 @@
 <!-- "Barcoe On The Go LLC" must match your D-U-N-S record EXACTLY (check for a comma before LLC). -->
 <title>Barcoe On The Go</title>
 <link rel="canonical" href="https://barcoeonthego.org/">
-<meta name="description" content="Barcoe On The Go LLC is a family-owned, woman-owned and LGBTQ+-owned studio building the Flarewell health app, BOTG Games and free web tools like Freehold QR and Penny Passport.">
+<meta name="description" content="Barcoe On The Go LLC is a family-owned, woman-owned and LGBTQ+-owned studio building the Flarewell health app, BOTG Games and free web tools like Freehold QR, Penny Passport and Paid &amp; Proper.">
 <style>
   :root {
     --bg: #f7f6f0;
@@ -150,6 +150,25 @@
     background: var(--pp-wine); color: #fff; text-decoration: none; }
   .pp-btn:hover { background: var(--pp-wine-2); }
 
+  /* Paid & Proper card: uses paidandproper.org's own styling */
+  .pq { --pq-green: #1f4a37; --pq-brass: #b8892b; --pq-gold: #d8b05a; --pq-ink: #1d2a22; --pq-muted: #56655b; --pq-line: #d6dcd4; --pq-tint: #edf2ec;
+    --pq-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    background: #fff; color: var(--pq-ink); border: 1px solid var(--pq-line); border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column; font: 15px/1.5 "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .pq-art { background: var(--pq-tint); border-top: 3px solid var(--pq-green); display: grid; place-items: center; height: 128px; overflow: hidden; }
+  .pq-art svg { height: 112px; width: auto; }
+  .pq-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .pq-brand { display: flex; align-items: center; gap: 8px; font: 800 19px/1 var(--pq-display); letter-spacing: -0.01em; }
+  .pq-brand svg { width: 26px; height: 26px; }
+  .pq p { color: var(--pq-muted); margin: 0; font-size: 14.5px; }
+  .pq-promises { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+  .pq-promises li { display: flex; align-items: center; gap: 5px; }
+  .pq-promises li::before { content: ""; width: 14px; height: 14px; flex: none; border-radius: 50%;
+    background: var(--pq-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-5' fill='none' stroke='%23d8b05a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+  .pq-btn { margin-top: auto; align-self: flex-start; font-weight: 600; font-size: 14px; line-height: 1; border-radius: 10px; padding: 10px 16px;
+    background: var(--pq-green); color: #fff; text-decoration: none; }
+  .pq-btn:hover { filter: brightness(1.2); }
+
   /* About */
   .about { display: grid; grid-template-columns: 1fr; gap: 18px; }
   .about p { color: var(--muted); margin-bottom: 12px; }
@@ -280,6 +299,29 @@
             <a class="pp-btn" href="https://pennypassport.org" rel="noopener">Make a passport photo</a>
           </div>
         </article>
+        <article class="pq">
+          <div class="pq-art"><svg viewBox="0 0 120 112" role="img" aria-label="A paid receipt with a green check stamp">
+            <g transform="rotate(-4 60 56)">
+              <path d="M30 8 H90 a4 4 0 0 1 4 4 V98 l-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5 V12 a4 4 0 0 1 4-4 Z" fill="#fff" stroke="#d6dcd4" stroke-width="1.5"/>
+              <rect x="36" y="18" width="26" height="5" rx="2.5" fill="#1f4a37"/>
+              <rect x="36" y="30" width="48" height="3" rx="1.5" fill="#d6dcd4"/>
+              <rect x="36" y="40" width="40" height="3" rx="1.5" fill="#d6dcd4"/>
+              <rect x="36" y="50" width="44" height="3" rx="1.5" fill="#d6dcd4"/>
+              <rect x="36" y="64" width="22" height="3" rx="1.5" fill="#56655b"/>
+              <rect x="66" y="62" width="18" height="6" rx="2" fill="#1f4a37"/>
+            </g>
+            <g transform="rotate(-12 86 78)">
+              <circle cx="86" cy="78" r="19" fill="#edf2ec" fill-opacity=".85" stroke="#b8892b" stroke-width="2.5"/>
+              <path d="M77 78.5 l6 6 12-13" fill="none" stroke="#1f4a37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg></div>
+          <div class="pq-body">
+            <div class="pq-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#1f4a37"/><path d="M5 26 l3.67 3 3.67-3 3.66 3 3.67-3 3.67 3 3.66-3" fill="none" stroke="#eff1ec" stroke-width="1.6"/><path d="M10.5 15.5 l3.5 3.5 7.5-8" fill="none" stroke="#d8b05a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Paid &amp; Proper</span></div>
+            <p>Free invoices, receipts and estimates. Turn a paid invoice into a receipt in one click, then download the PDF.</p>
+            <ul class="pq-promises"><li>No sign-up</li><li>No watermark</li><li>Nothing uploaded</li></ul>
+            <a class="pq-btn" href="https://paidandproper.org" rel="noopener">Make an invoice</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -291,7 +333,7 @@
           <li><strong>Company</strong>Barcoe On The Go LLC</li>
           <li><strong>Ownership</strong>Family-owned · Woman-owned · LGBTQ+-owned</li>
           <li><strong>Based in</strong>Wilmington, North Carolina, USA</li>
-          <li><strong>Products</strong>Flarewell · BOTG Games · Freehold QR · Penny Passport</li>
+          <li><strong>Products</strong>Flarewell · BOTG Games · Freehold QR · Penny Passport · Paid &amp; Proper</li>
           <li class="story"><a href="about/"><span>Our story</span>What is Barcoe On The Go? →</a></li>
         </ul>
         <div class="founder" style="margin-top:0">
@@ -319,6 +361,7 @@
       <a href="https://flarewell.org" rel="noopener">Flarewell</a>
       <a href="https://freeholdqr.com" rel="noopener">Freehold QR</a>
       <a href="https://pennypassport.org" rel="noopener">Penny Passport</a>
+      <a href="https://paidandproper.org" rel="noopener">Paid &amp; Proper</a>
       <a href="about/">Our Story</a>
       <a href="blog/">Blog</a>
       <a href="support.html">BOTG Games Support</a>
