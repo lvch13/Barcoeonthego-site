@@ -43,11 +43,12 @@
   .nav-links a { text-decoration: none; color: var(--muted); }
   .nav-links a:hover { color: var(--green); }
 
-  .hero { padding: 60px 0 70px; text-align: center; }
+  .hero { padding: 60px 0 0; text-align: center; }
+  .hero + section { padding-top: 32px; }
   .eyebrow { display: inline-block; font-weight: 700; font-size: .8rem; letter-spacing: .8px; text-transform: uppercase;
     color: var(--green); background: var(--sage-soft); padding: 6px 14px; border-radius: 999px; margin-bottom: 20px; }
   .hero h1 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.7rem); line-height: 1.1; margin-bottom: 18px; color: var(--green); }
-  .hero p { font-size: 1.15rem; color: var(--muted); max-width: 580px; margin: 0 auto 30px; }
+  .hero p { font-size: 1.15rem; color: var(--muted); max-width: 580px; margin: 0 auto; }
   .btn { display: inline-block; background: var(--green); color: #fff; text-decoration: none; font-weight: 700;
     padding: 14px 28px; border-radius: 999px; transition: transform .15s; }
   .btn:hover { transform: translateY(-2px); }
@@ -215,7 +216,6 @@
   <div class="wrap hero">
     <h1>Helpful tools.<br>No catch.</h1>
     <p>A family-run studio in Wilmington, North Carolina, making free web tools, the Flarewell health app and fun mobile games. No sign-ups, no paywalls, no selling your data.</p>
-    <a class="btn" href="#flarewell">Meet Flarewell</a>
   </div>
 
   <section id="flarewell">
