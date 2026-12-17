@@ -116,6 +116,35 @@ def page(title, desc, path, body, ld=None, depth=1):
 
 POSTS = [
  {
+  "slug": "paid-and-proper-is-live",
+  "date": "2026-12-17",
+  "date_h": "December 17, 2026",
+  "title": "Paid & Proper is live: free invoices, receipts and estimates with no sign-up",
+  "desc": "Our third free web tool, Paid & Proper, makes professional invoices, receipts and estimates in your browser, with no account, no limits and no watermark.",
+  "summary": "Most free invoice makers want an account, cap your invoices or stamp a watermark on the PDF. Ours doesn't, so freelancers and tradespeople can just get paid.",
+  "body": """
+<p class="lede">Paid &amp; Proper, our third free web tool, is now live at <a href="https://paidandproper.org" rel="noopener">paidandproper.org</a>. It makes clean, professional invoices, receipts and estimates in your browser, and you can download them as a PDF in a couple of minutes.</p>
+<h2>Why we built it</h2>
+<p>A lot of people who need an invoice aren't running a big business. They're cleaners, handymen, dog walkers, lawn crews, freelancers and people doing gig work on the side. They need one professional PDF to send a client, not an accounting subscription. Yet most "free" invoice makers ask you to create an account, limit you to a few invoices a month, or put a watermark on the PDF until you pay. We wanted one that does the job and stays out of the way.</p>
+<h2>What it does</h2>
+<ul>
+  <li><strong>Invoices, receipts and estimates</strong> from the same form. Switch between them without retyping anything.</li>
+  <li><strong>Paid invoice to receipt in one tap</strong>, including part payments and deposits.</li>
+  <li><strong>Automatic totals:</strong> discounts, shipping, sales tax or VAT, prices with or without tax, and dozens of currencies.</li>
+  <li><strong>Your logo and color</strong> on four layouts, from classic to one built for trades.</li>
+  <li><strong>19 languages</strong>, for the site and for the documents themselves, so you can bill a client in their own language.</li>
+  <li><strong>Plain-English guides</strong> on writing an invoice, numbering, payment terms, and what to do when a client won't pay.</li>
+</ul>
+<h2>Your business details stay with you</h2>
+<p>Like all our tools, Paid &amp; Proper runs in your browser. Your business details, your customers' names and your invoices are never uploaded to us. If you save a document, it's kept on your own device. There's no account, no limit and nothing to pay. The site is supported by ads, which never see what you type.</p>
+<div class="callout">
+  <p><strong>Need to send an invoice?</strong> Fill in your details and your customer's, add the work line by line, and download the PDF.</p>
+  <a class="btn" href="https://paidandproper.org" rel="noopener">Make an invoice</a>
+</div>
+<p>Something missing for your kind of work? Tell us at <a href="mailto:hello@barcoeonthego.org">hello@barcoeonthego.org</a>.</p>
+"""
+ },
+ {
   "slug": "penny-passport-is-live",
   "date": "2026-12-17",
   "date_h": "December 17, 2026",
