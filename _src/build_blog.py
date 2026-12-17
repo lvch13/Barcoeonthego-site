@@ -116,6 +116,37 @@ def page(title, desc, path, body, ld=None, depth=1):
 
 POSTS = [
  {
+  "slug": "penny-passport-is-live",
+  "date": "2026-12-17",
+  "date_h": "December 17, 2026",
+  "title": "Penny Passport is live: free passport and visa photos you print for pennies",
+  "desc": "Our second free web tool, Penny Passport, makes passport and visa photos from a phone picture and lays out several on one 4x6 print. Here's what it does.",
+  "summary": "Passport photos cost several dollars at a store. Our new free tool lets you make them at home and print a whole sheet for the price of one 4x6.",
+  "body": """
+<p class="lede">Penny Passport, our second free web tool, is now live at <a href="https://pennypassport.org" rel="noopener">pennypassport.org</a>. It turns a photo from your phone into a passport or visa photo at exactly the right size, then lays out several copies on one ordinary 4x6 print.</p>
+<h2>Why we built it</h2>
+<p>A passport photo is a small square of normal photo paper, yet a set from a store photo counter costs several dollars. Most of that is convenience. A 4x6 print, one of the cheapest things a photo counter sells, holds six 2x2 passport photos. The only hard part is getting the size exactly right, and that's the part we built a tool for.</p>
+<h2>What it does</h2>
+<ul>
+  <li><strong>Sizes your photo for the document you need:</strong> US passport, US visa (including the strict 240 KB file for the DS-160), green card and USCIS forms, China visa and Schengen visa, or any custom size.</li>
+  <li><strong>Two taps to fit:</strong> tap the top of your head and your chin, and it sizes and centers your head to the official measurements.</li>
+  <li><strong>A full print sheet:</strong> six US photos, nine China visa photos or eight Schengen photos on one 4x6 (10x15 cm) print, with cut lines.</li>
+  <li><strong>A digital file</strong> for online passport renewal and visa applications.</li>
+  <li><strong>Six languages:</strong> English, Spanish, Portuguese, French, German and Chinese.</li>
+  <li><strong>Step-by-step guides</strong> on taking the photo at home, lighting, and why photos get rejected.</li>
+</ul>
+<h2>Your photo stays on your phone</h2>
+<p>Like all our tools, Penny Passport runs in your browser. Your photo is never uploaded to us, and it's gone when you close the page. There's no sign-up and nothing to pay. The site is supported by ads, which never see your photos.</p>
+<h2>Honest about what home photos can't do</h2>
+<p>Some countries no longer accept photos you take yourself. Canada needs a commercial photographer, and Germany only accepts digital photos sent by a studio. Rather than offer a tool that would get your application rejected, Penny Passport explains which documents accept home-made photos and which don't.</p>
+<div class="callout">
+  <p><strong>Need a passport photo?</strong> Take one against a white wall, open it in Penny Passport, and print the sheet as a regular 4x6 at Walmart, CVS or Walgreens.</p>
+  <a class="btn" href="https://pennypassport.org" rel="noopener">Make a passport photo</a>
+</div>
+<p>Ideas for another document or country? Tell us at <a href="mailto:hello@barcoeonthego.org">hello@barcoeonthego.org</a>.</p>
+"""
+ },
+ {
   "slug": "why-we-built-freehold-qr",
   "title": "Why we built Freehold QR: free tools shouldn't come with a trial clock",
   "desc": "Most free QR code generators are free until you print. Here's why we built Freehold QR to make codes you own outright, and what that means for you.",
@@ -239,7 +270,7 @@ for i,p in enumerate(POSTS):
     body=f"""<article class="post">
   <p class="crumb"><a href="../">Blog</a></p>
   <h1>{html.escape(p['title'])}</h1>
-  <p class="meta">By Laura, Barcoe On The Go · {DATE_H}</p>
+  <p class="meta">By Laura, Barcoe On The Go · {p.get('date_h', DATE_H)}</p>
   {p['body']}
   <div class="more">
     <h2>More from the blog</h2>
@@ -247,12 +278,12 @@ for i,p in enumerate(POSTS):
   </div>
 </article>"""
     ld={"@context":"https://schema.org","@type":"BlogPosting","headline":p["title"],"description":p["desc"],
-        "datePublished":DATE,"dateModified":DATE,"author":{"@type":"Person","name":"Laura"},"publisher":org,
+        "datePublished":p.get("date",DATE),"dateModified":p.get("date",DATE),"author":{"@type":"Person","name":"Laura"},"publisher":org,
         "mainEntityOfPage":SITE+path}
     os.makedirs(f"{OUT}/blog/{p['slug']}",exist_ok=True)
     open(f"{OUT}/blog/{p['slug']}/index.html","w").write(page(p["title"]+" · Barcoe On The Go",p["desc"],path,body,ld,depth=2))
 
-items="".join(f"""<li><a class="t" href="{p['slug']}/">{html.escape(p['title'])}</a><p>{html.escape(p['summary'])}</p><p class="d">{DATE_H}</p></li>""" for p in POSTS)
+items="".join(f"""<li><a class="t" href="{p['slug']}/">{html.escape(p['title'])}</a><p>{html.escape(p['summary'])}</p><p class="d">{p.get('date_h', DATE_H)}</p></li>""" for p in POSTS)
 idx=f"""<div class="post">
   <h1>Blog</h1>
   <p class="meta">Notes on what we're building at Barcoe On The Go, and why.</p>
