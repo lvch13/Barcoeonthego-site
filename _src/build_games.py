@@ -13,7 +13,7 @@ What it writes:
     games/<slug>/index.html           each game's page (playable on desktop, "Play now" on phones)
     games/<slug>/play/                the playable web version of the game
 
-The web versions have no ads. Wording that mentions ads ("Watch an ad...") is changed to
+The games themselves have no ads (the Galactic Tower Defence page shows site ads around the game). Wording that mentions ads ("Watch an ad...") is changed to
 plain bonus wording, and each play page points search engines back to its game page.
 The script stops with an error if a game's text has changed and a replacement no longer matches,
 so a page is never published half-edited.
@@ -111,6 +111,7 @@ GAMES = [
             "A daily treasure chest and a slower Little Swimmer mode",
         ],
         "support": "support.html#pearl-hop",
+        "ads": False,  # made for young children: no ads (COPPA)
     },
     {
         "slug": "dizzy-donuts",
@@ -141,6 +142,7 @@ GAMES = [
             "One tap to play, hard to put down",
         ],
         "support": "support.html#dizzy-donuts",
+        "ads": False,  # made for young children: no ads (COPPA)
     },
     {
         "slug": "galactic-tower-defence",
@@ -174,9 +176,21 @@ GAMES = [
             "Bonus credits for sending waves early",
             "Progress saves after every cleared wave",
         ],
-        "support": "support.html",
+        "support": "support.html#galactic-tower-defence",
+        "ads": True,  # general audience: Adsterra ads around the game (not inside it)
     },
 ]
+
+AD_BANNER = """  <div class="ad-slot ad-banner"><span class="ad-label">Advertisement</span>
+<script>(function(){var w=window.innerWidth>=760,k=w?'b71de96cac301440b40b6bf1b6af8c91':'f5642f9bc7aa5d897b330ddbd08e6b05';
+window.atOptions={'key':k,'format':'iframe','height':w?90:50,'width':w?728:320,'params':{}};
+document.write('<scr'+'ipt data-cfasync="false" src="https://bauval.org/22/'+k+'"></scr'+'ipt>');})();</script></div>
+"""
+
+AD_NATIVE = """  <div class="ad-slot ad-native"><span class="ad-label">Advertisement</span>
+<script async data-cfasync="false" src="https://bauval.org/21/fcf95ac475138bc773e3b43254137fb1"></script>
+<div id="container-fcf95ac475138bc773e3b43254137fb1"></div></div>
+"""
 
 CSS = """
   :root {
@@ -255,6 +269,11 @@ CSS = """
   .botg-logo { height: 58px; width: auto; display: block; margin-bottom: 10px; }
   .hub-intro { color: var(--muted); max-width: 60ch; margin-bottom: 28px; font-size: 1.08rem; }
 
+  .ad-slot { text-align: center; margin: 0 auto; padding: 10px 0; overflow: hidden; max-width: 100%; }
+  .ad-slot iframe { max-width: 100%; }
+  .ad-label { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .ad-banner { min-height: 116px; }
+  @media (max-width: 759px) { .ad-banner { min-height: 76px; } }
   footer { border-top: 2px solid var(--line); padding: 26px 0 40px; margin-top: 30px; font-size: .92rem; color: var(--muted); }
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
   .foot nav { display: flex; flex-wrap: wrap; gap: 16px; }
@@ -339,6 +358,9 @@ def game_page(g):
     how = "\n".join(f"          <li><span>{s}</span></li>" for s in g["how"])
     feats = "\n".join(f"          <li>{html.escape(f)}</li>" for f in g["features"])
     others = "\n".join(card(o, "../../") for o in GAMES if o["slug"] != g["slug"])
+    banner = AD_BANNER if g["ads"] else ""
+    native = AD_NATIVE if g["ads"] else ""
+    free_note = ("Free to play. Ads on this page help keep it free; the game itself has no ads." if g["ads"] else "The web version is free to play, with no ads.")
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -385,7 +407,7 @@ def game_page(g):
       <p class="device-note">Click the game to play · <a href="play/">Play full screen</a></p>
     </div>
   </div>
-
+{banner}
   <section id="how">
     <div class="cols">
       <div class="panel">
@@ -405,7 +427,7 @@ def game_page(g):
 
   <section aria-label="Good to know">
     <div class="facts">
-      <div class="fact"><b>Free</b><span>The web version is free to play, with no ads.</span></div>
+      <div class="fact"><b>Free</b><span>{free_note}</span></div>
       <div class="fact"><b>No sign-up</b><span>No account and no email. Just press play.</span></div>
       <div class="fact"><b>Saves as you go</b><span>Progress is kept in this browser on this device.</span></div>
       <div class="fact"><b>Who it's for</b><span>{html.escape(g['audience'])}.</span></div>
@@ -417,7 +439,7 @@ def game_page(g):
     <p class="soon" style="margin-top:14px">Questions or something not working? See <a href="../../{g['support']}">{name} support</a> · <a href="../../privacy.html">Privacy policy</a></p>
   </section>
 
-  <section>
+{native}  <section>
     <h2>More BOTG Games</h2>
     <div class="more">
 {others}
@@ -462,7 +484,7 @@ def hub_page():
 <main class="wrap">
   <img class="botg-logo" src="assets/botg-games-logo.webp" alt="BOTG Games" width="420" height="201">
   <h1>Play free in your browser</h1>
-  <p class="hub-intro">Barcoe On The Go Games makes simple, bright games for kids and grown-ups. Every game here plays free in your browser, with no sign-up and no ads. They're coming to the App Store and Google Play too.</p>
+  <p class="hub-intro">Barcoe On The Go Games makes simple, bright games for kids and grown-ups. Every game here plays free in your browser, with no sign-up, and the games themselves have no ads. They're coming to the App Store and Google Play too.</p>
   <div class="more">
 {cards}
   </div>
